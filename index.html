@@ -1,182 +1,156 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Hornados El Chanchito: comida tradicional ecuatoriana y atención cercana.">
-    <title>Hornados El Chanchito | Comida tradicional</title>
-    <style>
-        :root {
-            --vino: #743322;
-            --naranja: #d97736;
-            --crema: #fff8ee;
-            --texto: #293342;
-            --verde: #557a46;
-        }
-        * { box-sizing: border-box; scroll-behavior: smooth; }
-        body {
-            margin: 0; font-family: Arial, Helvetica, sans-serif;
-            color: var(--texto); background: #f7f3ed; line-height: 1.65;
-        }
-        header {
-            padding: 34px 20px; text-align: center; color: white;
-            background: linear-gradient(120deg, #542719, #9c4a2e);
-        }
-        header h1 { margin: 0 0 8px; font-size: clamp(2rem, 5vw, 3rem); }
-        header p { margin: 0; }
-        nav {
-            position: sticky; top: 0; z-index: 10; background: #fff;
-            box-shadow: 0 2px 8px #00000012;
-        }
-        nav ul {
-            display: flex; justify-content: center; flex-wrap: wrap;
-            gap: 8px; list-style: none; margin: 0; padding: 12px;
-        }
-        nav a {
-            color: var(--vino); text-decoration: none; font-weight: bold;
-            padding: 8px 13px; border-radius: 20px;
-        }
-        nav a:hover, nav a:focus { background: #f5e5d6; }
-        main { max-width: 1050px; margin: auto; padding: 26px 18px; }
-        section, article, aside {
-            background: white; padding: 24px; margin-bottom: 22px;
-            border-radius: 14px; box-shadow: 0 4px 18px #42200e0c;
-        }
-        h2 { color: var(--vino); margin-top: 0; }
-        .hero { text-align: center; background: var(--crema); }
-        .hero .tag { color: var(--verde); font-weight: bold; }
-        .about-grid {
-            display: grid; grid-template-columns: 1.1fr .9fr;
-            gap: 22px; align-items: center;
-        }
-        .about-grid img { width: 100%; display: block; border-radius: 12px; }
-        .products {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-            gap: 12px; padding-left: 20px;
-        }
-        .products li { padding: 10px; background: #fff8ee; border-radius: 8px; }
-        .contact-links a { color: var(--vino); font-weight: bold; }
-        .video {
-            position: relative; width: 100%; padding-bottom: 56.25%;
-            height: 0; overflow: hidden; border-radius: 12px;
-        }
-        .video iframe {
-            position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
-        }
-        aside { border-left: 6px solid var(--naranja); background: #fffaf3; }
-        footer {
-            text-align: center; padding: 24px 16px; background: #3f241d; color: white;
-        }
-        footer p { margin: 4px; }
-        .note { font-size: .9rem; color: #6d625b; }
-        @media (max-width: 700px) {
-            .about-grid { grid-template-columns: 1fr; }
-            nav ul { gap: 2px; }
-            nav a { padding: 7px 9px; font-size: .92rem; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hornados El Chanchito: proyecto académico de comida tradicional ecuatoriana.">
+  <title>Hornados El Chanchito | Comida tradicional</title>
+  <!-- Bootstrap 5.3 mediante CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root { --vino:#713522; --naranja:#d97736; --crema:#fff7ed; --cafe:#3f241d; }
+    html { scroll-behavior:smooth; scroll-padding-top:80px; }
+    body { font-family:Arial, Helvetica, sans-serif; background:#f7f3ed; color:#293342; }
+    .brand-header { background:linear-gradient(120deg,#542719,#9c4a2e); color:#fff; }
+    .navbar, .card { box-shadow:0 4px 16px rgba(45,25,15,.09); }
+    .navbar-brand, .section-title { color:var(--vino); }
+    .hero { background:var(--crema); border:1px solid #f0dfcc; }
+    .hero .lead { max-width:760px; }
+    .section-title { font-weight:700; }
+    .btn-chanchito { background:var(--vino); color:#fff; border-color:var(--vino); }
+    .btn-chanchito:hover { background:#4f2518; color:#fff; }
+    .about-img { max-height:360px; object-fit:contain; background:#fffaf4; }
+    .card { border:0; height:100%; }
+    .card-title { color:var(--vino); font-weight:700; }
+    .contact-panel, aside { background:#fffaf3; border-left:5px solid var(--naranja); }
+    .video-frame { aspect-ratio:16/9; width:100%; border:0; border-radius:12px; }
+    footer { background:var(--cafe); color:#fff; }
+    @media (max-width:576px) {
+      .brand-header { padding:2.2rem 1rem !important; }
+      .hero { text-align:left !important; }
+      .section-space { padding-top:2.5rem !important; padding-bottom:2.5rem !important; }
+      .video-frame { min-height:210px; }
+    }
+  </style>
 </head>
 <body>
-    <header id="inicio">
-        <h1>Hornados El Chanchito</h1>
-        <p>Tradición, sabor y comida ecuatoriana para compartir.</p>
-    </header>
+  <header class="brand-header text-center py-5" id="inicio">
+    <div class="container">
+      <p class="text-uppercase fw-semibold mb-2">Tradición y sabor ecuatoriano</p>
+      <h1 class="display-4 fw-bold">Hornados El Chanchito</h1>
+      <p class="lead mb-0">Comida tradicional para compartir en familia.</p>
+    </div>
+  </header>
 
-    <nav aria-label="Menú principal">
-        <ul>
-            <li><a href="#inicio">Inicio</a></li>
-            <li><a href="#quienes-somos">Quiénes Somos</a></li>
-            <li><a href="#productos">Servicios o Productos</a></li>
-            <li><a href="#contacto">Contacto</a></li>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top" aria-label="Menú principal">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#inicio">El Chanchito</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#quienes-somos">Quiénes Somos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#productos">Servicios o Productos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
         </ul>
-    </nav>
+      </div>
+    </div>
+  </nav>
 
-    <main>
-        <section class="hero" id="presentacion">
-            <p class="tag">BIENVENIDOS</p>
-            <h2>Inicio</h2>
-            <p>En Hornados El Chanchito compartimos el sabor de la comida tradicional ecuatoriana.
-               Conoce nuestros productos, nuestra propuesta y la información de contacto.</p>
-        </section>
+  <main class="container py-4">
+    <section class="hero rounded-4 p-4 p-md-5 m-3 text-center" aria-labelledby="titulo-inicio">
+      <span class="badge text-bg-warning mb-3">BIENVENIDOS</span>
+      <h2 class="section-title display-6" id="titulo-inicio">El sabor de nuestra tradición</h2>
+      <p class="lead mx-auto">Este sitio presenta el emprendimiento Hornados El Chanchito, sus productos, información general y medios de contacto. Es un proyecto académico que muestra cómo Bootstrap y HTML pueden ayudar a crear una página clara y adaptable.</p>
+      <a class="btn btn-chanchito btn-lg mt-2" href="#productos">Conocer productos</a>
+      <a class="btn btn-outline-secondary btn-lg mt-2" href="#contacto">Contáctanos</a>
+    </section>
 
-        <section id="quienes-somos">
-            <h2>Quiénes Somos</h2>
-            <div class="about-grid">
-                <article>
-                    <p>Hornados El Chanchito es un proyecto de emprendimiento dedicado a la preparación
-                    y venta de comida tradicional ecuatoriana. Su propuesta se inspira en los sabores
-                    de la Sierra y en la costumbre de compartir alimentos preparados con dedicación.
-                    El producto principal es el hornado, que puede acompañarse con mote, tortillas de
-                    papa, ensalada y otros complementos según la disponibilidad del día.</p>
-                    <p>El propósito de este proyecto es ofrecer una atención amable, mantener organizada
-                    la presentación de los productos y facilitar que los clientes conozcan las opciones
-                    disponibles. También busca aprovechar herramientas digitales para presentar el
-                    emprendimiento, comunicar promociones y mantener información básica en un solo
-                    lugar. Esta página web es una muestra académica de cómo la tecnología puede apoyar
-                    a un pequeño negocio, mejorar la comunicación con sus clientes y dar a conocer
-                    una tradición gastronómica del Ecuador.</p>
-                </article>
-                <figure>
-                    <img src="hornado-ilustracion.svg" alt="Ilustración de un plato de hornado ecuatoriano con mote, papas y ensalada">
-                    <figcaption class="note">Ilustración representativa de la comida tradicional ecuatoriana.</figcaption>
-                </figure>
+    <section id="quienes-somos" class="section-space py-4" aria-labelledby="titulo-quienes">
+      <div class="row align-items-center g-4">
+        <div class="col-12 col-lg-6">
+          <article class="bg-white rounded-4 shadow-sm p-4">
+            <h2 class="section-title" id="titulo-quienes">Quiénes Somos</h2>
+            <p>Hornados El Chanchito es un proyecto de emprendimiento dedicado a la preparación y venta de comida tradicional ecuatoriana. Su propuesta se inspira en los sabores de la Sierra y en la costumbre de compartir alimentos preparados con dedicación. El producto principal es el hornado, que puede acompañarse con mote, tortillas de papa, ensalada y otros complementos según la disponibilidad del día.</p>
+            <p>El propósito de este proyecto es ofrecer una atención amable, mantener organizada la presentación de los productos y facilitar que los clientes conozcan las opciones disponibles. También busca aprovechar herramientas digitales para presentar el emprendimiento, comunicar promociones y mantener información básica en un solo lugar. Esta página web es una muestra académica de cómo la tecnología puede apoyar a un pequeño negocio, mejorar la comunicación con sus clientes y dar a conocer una tradición gastronómica del Ecuador.</p>
+          </article>
+        </div>
+        <div class="col-12 col-lg-6 text-center">
+          <img src="hornado-ilustracion.svg" class="img-fluid about-img rounded-4 shadow-sm p-3" alt="Ilustración de un plato de hornado ecuatoriano con mote, papas y ensalada">
+          <p class="text-secondary small mt-2">Ilustración representativa de la comida tradicional ecuatoriana.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="productos" class="section-space py-4" aria-labelledby="titulo-productos">
+      <div class="text-center mb-4">
+        <h2 class="section-title" id="titulo-productos">Servicios o Productos</h2>
+        <p class="text-secondary">Conoce algunos productos representativos del emprendimiento.</p>
+      </div>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+        <div class="col"><article class="card"><div class="card-body p-4"><h3 class="card-title h5">Hornado</h3><p class="card-text">Plato tradicional con sus acompañamientos, preparado para disfrutar en familia.</p><span class="badge rounded-pill text-bg-warning">Producto principal</span></div></article></div>
+        <div class="col"><article class="card"><div class="card-body p-4"><h3 class="card-title h5">Mote</h3><p class="card-text">Complemento típico de la Sierra ecuatoriana que acompaña al plato principal.</p></div></article></div>
+        <div class="col"><article class="card"><div class="card-body p-4"><h3 class="card-title h5">Tortillas de papa</h3><p class="card-text">Acompañamiento preparado al estilo tradicional.</p></div></article></div>
+        <div class="col"><article class="card"><div class="card-body p-4"><h3 class="card-title h5">Ensalada y agrio</h3><p class="card-text">Complementos para dar variedad y sabor a cada plato.</p></div></article></div>
+        <div class="col"><article class="card"><div class="card-body p-4"><h3 class="card-title h5">Bebidas</h3><p class="card-text">Opciones de bebidas para acompañar la comida.</p></div></article></div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section-space py-4" aria-labelledby="titulo-contacto">
+      <div class="row g-4">
+        <div class="col-12 col-lg-6">
+          <div class="contact-panel rounded-4 p-4 h-100">
+            <h2 class="section-title" id="titulo-contacto">Contacto</h2>
+            <p>Para consultas sobre productos y pedidos, puedes utilizar los siguientes datos de ejemplo. Reemplaza los campos de muestra por información real autorizada antes de publicar.</p>
+            <p><strong>Correo:</strong> <a href="mailto:contacto@ejemplo.com">contacto@ejemplo.com</a></p>
+            <p><strong>Teléfono:</strong> <a href="tel:+593000000000">+593 00 000 0000 (reemplazar)</a></p>
+            <p><strong>Dirección:</strong> Mercado Amazonas, Ibarra, Imbabura (completar puesto o local).</p>
+            <div class="d-flex flex-wrap gap-2">
+              <a class="btn btn-chanchito" href="mailto:contacto@ejemplo.com">Enviar correo</a>
+              <a class="btn btn-outline-dark" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a class="btn btn-outline-dark" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+              <a class="btn btn-outline-dark" href="https://www.google.com/maps/search/?api=1&query=Mercado+Amazonas+Ibarra" target="_blank" rel="noopener noreferrer">Ver ubicación</a>
             </div>
-        </section>
+            <p class="small text-secondary mt-3 mb-0">Correo, teléfono y enlaces sociales son ejemplos; deben sustituirse por los datos correctos.</p>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="bg-white rounded-4 shadow-sm p-4 h-100">
+            <h3 class="section-title h4">Formulario de contacto</h3>
+            <form action="#" method="get">
+              <div class="mb-3"><label for="nombre" class="form-label">Nombre</label><input class="form-control" type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre" required></div>
+              <div class="mb-3"><label for="correo" class="form-label">Correo electrónico</label><input class="form-control" type="email" id="correo" name="correo" placeholder="nombre@correo.com" required></div>
+              <div class="mb-3"><label for="asunto" class="form-label">Asunto</label><input class="form-control" type="text" id="asunto" name="asunto" placeholder="Motivo del mensaje" required></div>
+              <div class="mb-3"><label for="mensaje" class="form-label">Mensaje</label><textarea class="form-control" id="mensaje" name="mensaje" rows="4" placeholder="Escribe tu mensaje" required></textarea></div>
+              <button class="btn btn-chanchito" type="submit">Enviar mensaje</button>
+            </form>
+            <p class="small text-secondary mt-2 mb-0">Formulario demostrativo: para recibir mensajes necesita conectarse a un servicio o servidor.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <section id="productos">
-            <h2>Servicios o Productos</h2>
-            <p>Estos son ejemplos de productos que puede ofrecer el emprendimiento:</p>
-            <ul class="products">
-                <li><strong>Hornado:</strong> plato tradicional con sus acompañamientos.</li>
-                <li><strong>Mote:</strong> complemento típico de la Sierra ecuatoriana.</li>
-                <li><strong>Tortillas de papa:</strong> acompañamiento preparado al estilo tradicional.</li>
-                <li><strong>Ensalada y agrio:</strong> complementos para acompañar el plato.</li>
-                <li><strong>Bebidas:</strong> opciones para acompañar la comida.</li>
-            </ul>
-        </section>
+    <section class="py-4" aria-labelledby="titulo-video">
+      <h2 class="section-title text-center mb-3" id="titulo-video">Video relacionado con el hornado ecuatoriano</h2>
+      <div class="row justify-content-center"><div class="col-12 col-lg-9">
+        <iframe class="video-frame shadow-sm" src="https://www.youtube.com/embed/CuioMFELfY0" title="Preparación tradicional del hornado ecuatoriano" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div></div>
+    </section>
 
-        <section id="contacto">
-            <h2>Contacto</h2>
-            <p>Para consultas sobre productos y pedidos, utiliza los siguientes datos de ejemplo.
-               Reemplaza los campos de muestra por los datos reales autorizados antes de publicar.</p>
-            <div class="contact-links">
-                <p><strong>Correo:</strong> <a href="mailto:contacto@ejemplo.com">contacto@ejemplo.com</a></p>
-                <p><strong>Teléfono:</strong> <a href="tel:+593000000000">+593 00 000 0000 (reemplazar)</a></p>
-                <p><strong>Dirección:</strong> Mercado Amazonas, Ibarra, Imbabura (completar puesto o local).</p>
-                <p><strong>Facebook:</strong> <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Visitar Facebook</a></p>
-                <p><strong>Instagram:</strong> <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Visitar Instagram</a></p>
-            </div>
-            <p class="note">Los datos de correo y teléfono son marcadores de ejemplo, no contactos verificados.</p>
-        </section>
+    <aside class="rounded-4 p-4 my-4" aria-labelledby="titulo-info">
+      <h2 class="section-title h4" id="titulo-info">Información complementaria</h2>
+      <div class="row g-3"><div class="col-12 col-md-6"><p class="mb-1"><strong>Promoción de ejemplo</strong></p><p class="mb-0">Consulta si hay promociones especiales en la compra de platos y bebidas.</p></div><div class="col-12 col-md-6"><p class="mb-1"><strong>Horario referencial</strong></p><p class="mb-0">Lunes a domingo, de 08:00 a 16:00. Confirma el horario real antes de publicar.</p></div></div>
+      <p class="small text-secondary mt-3 mb-0">Los horarios y promociones son demostrativos y deben actualizarse según el funcionamiento real del negocio.</p>
+    </aside>
+  </main>
 
-        <section id="video">
-            <h2>Video relacionado con el hornado ecuatoriano</h2>
-            <p>Conoce una preparación tradicional de este plato representativo de la gastronomía ecuatoriana.</p>
-            <div class="video">
-                <iframe
-                    src="https://www.youtube.com/embed/CuioMFELfY0"
-                    title="Preparación tradicional del hornado ecuatoriano"
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen></iframe>
-            </div>
-            <p class="note">Video de referencia: <a href="https://www.youtube.com/watch?v=CuioMFELfY0" target="_blank" rel="noopener noreferrer">Traditional Ecuadorian Hornado – Alfa Gastronomía</a>.</p>
-        </section>
-
-        <aside>
-            <h2>Información complementaria</h2>
-            <p><strong>Promoción de ejemplo:</strong> consulta si hay promociones especiales en la compra de platos y bebidas.</p>
-            <p><strong>Horario referencial:</strong> lunes a domingo, de 08:00 a 16:00. Confirma el horario real antes de publicar.</p>
-            <p class="note">Los horarios y promociones de esta página son demostrativos y deben actualizarse según el funcionamiento real del negocio.</p>
-        </aside>
-    </main>
-
-    <footer>
-        <p><strong>Desarrollado por: Francis Guaman  
-        </strong></p>
-        <p>Asignatura: Bases de Datos </p>
-        <p>Proyecto académico | 2026</p>
-    </footer>
+  <footer class="text-center p-4 mt-4">
+    <p class="fw-bold mb-1">Desarrollado por: Francis Guaman</p>
+    <p class="mb-1">Asignatura: Bases de Datos </p>
+    <p class="mb-0">Proyecto académico | 2026</p>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
